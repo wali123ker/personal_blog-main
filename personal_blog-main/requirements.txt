@@ -1,0 +1,4 @@
+Django>=4.2
+django-tailwind
+Pillow
+psycopg2-binary

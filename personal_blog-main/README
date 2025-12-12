@@ -1,0 +1,55 @@
+
+
+## Tecnologías utilizadas
+
+Backend: Django 4.x
+
+Frontend: Tailwind CSS
+
+Base de datos: PostgreSQL
+
+Contenedores: Docker + Docker Compose
+
+## Gestión de imágenes: Pillow
+
+Requisitos
+
+Docker (≥20.x)
+
+Docker Compose (≥2.x)
+
+Python 3.12 (solo si se desea correr localmente sin Docker)
+
+## Estructura del proyecto
+personal_blog/
+├── manage.py
+├── personal_blog/        # Configuración de Django
+├── posts/                # App de publicaciones
+├── static/               # Archivos estáticos
+├── templates/            # Plantillas HTML
+├── Dockerfile
+├── docker-compose.yml
+└── requirements.txt
+
+## Configuración con Docker Compose
+
+## Construir los contenedores
+
+docker-compose build
+
+
+## Levantar los contenedores
+
+docker-compose up
+
+
+## Ejecutar migraciones
+
+docker-compose exec web python manage.py migrate
+
+Acceder a la aplicación
+
+La app estará disponible en:
+
+http://localhost:8000
+
