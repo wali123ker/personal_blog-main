@@ -1,21 +1,20 @@
-## COMPOSE -- DEV STAGE
-README - COMPOSE -- DEV STAGE
+## README - COMPOSE - PROD STAGE 1
 
 ## Objetivo
-Levantar Django en desarrollo local con recarga automática y servidor minimalista.
+Levantar Django en producción usando Gunicorn, sin recarga automática ni Nginx.
 
 ## Comandos
 
 Levantar contenedor:
-docker-compose -f docker-compose.dev.yml up --build
+docker-compose -f docker-compose.prod.stage1.yml up --build
 
 Detener contenedor:
-docker-compose -f docker-compose.dev.yml down
+docker-compose -f docker-compose.prod.stage1.yml down
 
 Acceso
 Navegar a: http://localhost:8000
 
-Características
-- Recarga automática al modificar archivos.
-- Sirve ficheros estáticos.
-- Pensado solo para desarrollo local.
+## Características
+- Servidor Gunicorn estable para producción.
+- Escucha todas las interfaces del contenedor (0.0.0.0:8000).
+- Sin recarga automática.
