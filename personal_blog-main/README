@@ -1,20 +1,32 @@
-## README - COMPOSE - PROD STAGE 1
+## README - COMPOSE -- PROD STAGE 2
 
 ## Objetivo
-Levantar Django en producción usando Gunicorn, sin recarga automática ni Nginx.
+Levantar Django en producción usando Gunicorn y Nginx para servir archivos estáticos y media.
 
 ## Comandos
 
-Levantar contenedor:
-docker-compose -f docker-compose.prod.stage1.yml up --build
+## Levantar contenedores:
+docker-compose -f docker-compose.prod.stage2.yml up --build
 
-Detener contenedor:
-docker-compose -f docker-compose.prod.stage1.yml down
+## Detener contenedores:
+docker-compose -f docker-compose.prod.stage2.yml down
 
 Acceso
-Navegar a: http://localhost:8000
+Navegar a: http://localhost
+
+## Configuración de Django
+STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_ROOT = BASE_DIR / "media"
+
+## Ejecutar antes de levantar Nginx:
+python manage.py collectstatic
+
+## Configuración de Nginx
+- /static/ → archivos estáticos de Django
+- /media/ → archivos subidos por usuarios
+- / → proxy a Gunicorn (http://web:8000)
 
 ## Características
-- Servidor Gunicorn estable para producción.
-- Escucha todas las interfaces del contenedor (0.0.0.0:8000).
-- Sin recarga automática.
+- Gunicorn sirve Django.
+- Nginx sirve archivos estáticos y media.
+- Volumen compartido staticfiles entre contenedores.
